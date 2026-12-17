@@ -1,0 +1,2130 @@
+{
+  "schema": "eve-eval-gate/null-run/v1",
+  "note": "Synthetic, seeded data only. Regenerate with: node scripts/null-run.mjs",
+  "seedBase": "eve-eval-gate/null-run/v1",
+  "config": {
+    "alpha": 0.05,
+    "single": {
+      "runs": 2000,
+      "maxT": 1000,
+      "keepFirst": 16
+    },
+    "family": {
+      "runs": 500,
+      "maxT": 400,
+      "keepFirst": 8,
+      "stop": "decided"
+    },
+    "bets": {
+      "agrapa-c0.5": {
+        "bet": "agrapa",
+        "c": 0.5
+      },
+      "fixed-0.2": {
+        "bet": "fixed",
+        "fraction": 0.2
+      }
+    }
+  },
+  "single": [
+    {
+      "name": "null-coin",
+      "bet": "agrapa-c0.5",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.5,
+        "pMinus": 0.5
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 58,
+      "rate": 0.029,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.308518939322
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.0406778960551
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.272016652488
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.0967576066135
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.321282545674
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.665534366075
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.342694461609
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 2.10132585794
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.883918974238
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.297776854562
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 0.0798988140945
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.0629345192426
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.321145424892
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.0769588872098
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.0772648027907
+        }
+      ],
+      "digest": "b76193852abf31ea430015f24dd5729f61ce20e0bb71e61b927beff8dea2133e"
+    },
+    {
+      "name": "null-ties",
+      "bet": "agrapa-c0.5",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.15,
+        "pMinus": 0.15
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 62,
+      "rate": 0.031,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.782761779834
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.200015538815
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.161960655842
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.0595172259709
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.241865189641
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.107928733025
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.117350738057
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 0.376052483465
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.236245950361
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.130259417014
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 0.106077796843
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 0.402255854339
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.513066735221
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.506705208657
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.126215888029
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.369660534824
+        }
+      ],
+      "digest": "ae67d4fd0e4f01d02dbb4ad4eddf936b82544c744fb66c97d77513a5763363df"
+    },
+    {
+      "name": "null-uniform",
+      "bet": "agrapa-c0.5",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "uniform",
+        "a": -1,
+        "b": 1
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 64,
+      "rate": 0.032,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.084978455076
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.275724947591
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.211452717792
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.170985152136
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.412341475456
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.521175376033
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.111551338597
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 0.135603596195
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.578775315936
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.454999334982
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 0.635729480868
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 0.381232650364
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.171600051352
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.384733917293
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.213893861924
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.231787235269
+        }
+      ],
+      "digest": "e4335145eb2b3667f7f7d7e2ad2b202c32633050cc61f12a7b218187d3c001fc"
+    },
+    {
+      "name": "null-negative",
+      "bet": "agrapa-c0.5",
+      "kind": "null",
+      "mean": -0.1,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.1,
+        "pMinus": 0.2
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 0,
+      "rate": 0,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.612120146005
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.537951424083
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.68910263582
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.270316723843
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 0.296813206738
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 1
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.365510922129
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.5
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.5
+        }
+      ],
+      "digest": "9df56d034ff9beba212a3a54b38b8536eb4e12c46434f910fccd8f66ed4ab663"
+    },
+    {
+      "name": "effect-0.05",
+      "bet": "agrapa-c0.5",
+      "kind": "effect",
+      "mean": 0.05,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.25,
+        "pMinus": 0.2
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 709,
+      "rate": 0.3545,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": null,
+      "q25Stop": 710,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.133181548684
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 2.80970550505
+        },
+        {
+          "run": 2,
+          "stoppedAt": 985,
+          "e": 22.8754582058
+        },
+        {
+          "run": 3,
+          "stoppedAt": 563,
+          "e": 23.0769977003
+        },
+        {
+          "run": 4,
+          "stoppedAt": 285,
+          "e": 22.7926565201
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.328160430539
+        },
+        {
+          "run": 6,
+          "stoppedAt": 22,
+          "e": 25.62890625
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 9.34797946628
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.528161798173
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.289093365339
+        },
+        {
+          "run": 10,
+          "stoppedAt": 887,
+          "e": 20.9739807016
+        },
+        {
+          "run": 11,
+          "stoppedAt": 396,
+          "e": 24.626621444
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 7.00477581511
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.1471704113
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.0987526786395
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.290168272253
+        }
+      ],
+      "digest": "851f07701a9acc553aa161c52216f9d0646218aef72bc8f5e2e94e801e29630a"
+    },
+    {
+      "name": "effect-0.10",
+      "bet": "agrapa-c0.5",
+      "kind": "effect",
+      "mean": 0.1,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.25,
+        "pMinus": 0.15
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 1946,
+      "rate": 0.973,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": 296,
+      "q25Stop": 140,
+      "q75Stop": 496,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 997,
+          "e": 20.6042533839
+        },
+        {
+          "run": 1,
+          "stoppedAt": 876,
+          "e": 21.0279326138
+        },
+        {
+          "run": 2,
+          "stoppedAt": 734,
+          "e": 22.8867675323
+        },
+        {
+          "run": 3,
+          "stoppedAt": 111,
+          "e": 21.0073896606
+        },
+        {
+          "run": 4,
+          "stoppedAt": 446,
+          "e": 24.7009946459
+        },
+        {
+          "run": 5,
+          "stoppedAt": 223,
+          "e": 20.8847966691
+        },
+        {
+          "run": 6,
+          "stoppedAt": 356,
+          "e": 23.009239061
+        },
+        {
+          "run": 7,
+          "stoppedAt": 170,
+          "e": 23.4576245008
+        },
+        {
+          "run": 8,
+          "stoppedAt": 111,
+          "e": 26.1153439448
+        },
+        {
+          "run": 9,
+          "stoppedAt": 460,
+          "e": 23.6934856098
+        },
+        {
+          "run": 10,
+          "stoppedAt": 385,
+          "e": 20.0007839364
+        },
+        {
+          "run": 11,
+          "stoppedAt": 328,
+          "e": 21.3826402514
+        },
+        {
+          "run": 12,
+          "stoppedAt": 220,
+          "e": 24.788950921
+        },
+        {
+          "run": 13,
+          "stoppedAt": 507,
+          "e": 22.614103752
+        },
+        {
+          "run": 14,
+          "stoppedAt": 50,
+          "e": 28.8612944919
+        },
+        {
+          "run": 15,
+          "stoppedAt": 27,
+          "e": 21.6243896484
+        }
+      ],
+      "digest": "550ad29db502a2b3bb3371c262227ab441b53d60e2c9d904141da94ab1658f63"
+    },
+    {
+      "name": "effect-0.20",
+      "bet": "agrapa-c0.5",
+      "kind": "effect",
+      "mean": 0.2,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.3,
+        "pMinus": 0.1
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 2000,
+      "rate": 1,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": 61,
+      "q25Stop": 37,
+      "q75Stop": 98,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 106,
+          "e": 21.1692648153
+        },
+        {
+          "run": 1,
+          "stoppedAt": 35,
+          "e": 27.7063072054
+        },
+        {
+          "run": 2,
+          "stoppedAt": 49,
+          "e": 26.5777635328
+        },
+        {
+          "run": 3,
+          "stoppedAt": 175,
+          "e": 21.0844773297
+        },
+        {
+          "run": 4,
+          "stoppedAt": 94,
+          "e": 28.2500589744
+        },
+        {
+          "run": 5,
+          "stoppedAt": 60,
+          "e": 22.4735995127
+        },
+        {
+          "run": 6,
+          "stoppedAt": 49,
+          "e": 24.3274383545
+        },
+        {
+          "run": 7,
+          "stoppedAt": 21,
+          "e": 25.62890625
+        },
+        {
+          "run": 8,
+          "stoppedAt": 48,
+          "e": 29.7641313685
+        },
+        {
+          "run": 9,
+          "stoppedAt": 52,
+          "e": 27.0912899021
+        },
+        {
+          "run": 10,
+          "stoppedAt": 229,
+          "e": 21.0105316394
+        },
+        {
+          "run": 11,
+          "stoppedAt": 45,
+          "e": 22.3588221803
+        },
+        {
+          "run": 12,
+          "stoppedAt": 18,
+          "e": 25.62890625
+        },
+        {
+          "run": 13,
+          "stoppedAt": 34,
+          "e": 28.8325195313
+        },
+        {
+          "run": 14,
+          "stoppedAt": 148,
+          "e": 21.7387579816
+        },
+        {
+          "run": 15,
+          "stoppedAt": 23,
+          "e": 25.62890625
+        }
+      ],
+      "digest": "42677c6de4904b8fe7f12f3f10824dda5b765b1af13ba7c133ed9e1d85c7e9ff"
+    },
+    {
+      "name": "null-coin",
+      "bet": "fixed-0.2",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.5,
+        "pMinus": 0.5
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 83,
+      "rate": 0.0415,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 9.24642511572e-13
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 3.55463643658e-11
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.00000454403534601
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 8.97587228842e-7
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 2.69930204403e-10
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 2.36975762438e-11
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 9.24642511572e-13
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 0.000262031975729
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 1.21763622923e-13
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 6.91801590268e-9
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 9.24642511572e-13
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 3.07467373452e-9
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.00000134638084326
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.00000134638084326
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.00671559294046
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 5.2533683261e-8
+        }
+      ],
+      "digest": "353c0ffc9c27614cc20475fd34972a36dfd6c0176c2cf94f6fd13d048048948c"
+    },
+    {
+      "name": "null-ties",
+      "bet": "fixed-0.2",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.15,
+        "pMinus": 0.15
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 90,
+      "rate": 0.045,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.126705059459
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.0000106340831933
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.000637008167231
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.139740167221
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.0382636467151
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.000563584057843
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.0000101806352075
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 0.086093205109
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.000326148181622
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.0016155388602
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 0.0007479346575
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 0.00817866547976
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.000045598820759
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.0761697579153
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.00464378953911
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.000170196686507
+        }
+      ],
+      "digest": "8fa2db895ed016f8500710dcfe4d944ad67af4d537e319e4741dcb3fca5fb2f1"
+    },
+    {
+      "name": "null-uniform",
+      "bet": "fixed-0.2",
+      "kind": "null",
+      "mean": 0,
+      "dist": {
+        "type": "uniform",
+        "a": -1,
+        "b": 1
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 100,
+      "rate": 0.05,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 0.00532042519337
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 0.000734299937884
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 0.00521250854028
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 0.00985673191443
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 0.000011077221498
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 0.000168010100197
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.0662711555008
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 0.000440802369582
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 0.149506902641
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 0.362729610188
+        },
+        {
+          "run": 10,
+          "stoppedAt": 257,
+          "e": 21.169022078
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 0.00896969955162
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 0.000426123858574
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 0.00000986042701276
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 0.141889160072
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 0.00000809881839659
+        }
+      ],
+      "digest": "400ecf1f32dce933fb1c8d6ebaca4c9b11f2efb9d95ead943b4daf7e2c44b8e1"
+    },
+    {
+      "name": "null-negative",
+      "bet": "fixed-0.2",
+      "kind": "null",
+      "mean": -0.1,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.1,
+        "pMinus": 0.2
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 0,
+      "rate": 0,
+      "nullBound": 0.0646201915172,
+      "withinNullBound": true,
+      "medianStop": null,
+      "q25Stop": null,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 0,
+          "e": 1.68179193351e-8
+        },
+        {
+          "run": 1,
+          "stoppedAt": 0,
+          "e": 5.97970465249e-9
+        },
+        {
+          "run": 2,
+          "stoppedAt": 0,
+          "e": 1.60463686767e-13
+        },
+        {
+          "run": 3,
+          "stoppedAt": 0,
+          "e": 7.42887438736e-14
+        },
+        {
+          "run": 4,
+          "stoppedAt": 0,
+          "e": 3.18040224525e-9
+        },
+        {
+          "run": 5,
+          "stoppedAt": 0,
+          "e": 1.29264939095e-10
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 9.66528209988e-12
+        },
+        {
+          "run": 7,
+          "stoppedAt": 0,
+          "e": 3.10740808252e-12
+        },
+        {
+          "run": 8,
+          "stoppedAt": 0,
+          "e": 1.44258346651e-12
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 1.17300727351e-12
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 1.18212107083e-11
+        },
+        {
+          "run": 11,
+          "stoppedAt": 0,
+          "e": 1.38797171483e-11
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 2.63411100875e-14
+        },
+        {
+          "run": 13,
+          "stoppedAt": 0,
+          "e": 2.04433920541e-13
+        },
+        {
+          "run": 14,
+          "stoppedAt": 0,
+          "e": 1.85875464313e-13
+        },
+        {
+          "run": 15,
+          "stoppedAt": 0,
+          "e": 2.42846119274e-8
+        }
+      ],
+      "digest": "71a3b53390224b8e9844bee0c742f644cff86eedbbf104fa2039f4dd026661a1"
+    },
+    {
+      "name": "effect-0.05",
+      "bet": "fixed-0.2",
+      "kind": "effect",
+      "mean": 0.05,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.25,
+        "pMinus": 0.2
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 1100,
+      "rate": 0.55,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": 836,
+      "q25Stop": 323,
+      "q75Stop": null,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 282,
+          "e": 21.8826104938
+        },
+        {
+          "run": 1,
+          "stoppedAt": 200,
+          "e": 20.2784341697
+        },
+        {
+          "run": 2,
+          "stoppedAt": 304,
+          "e": 21.8224104254
+        },
+        {
+          "run": 3,
+          "stoppedAt": 321,
+          "e": 20.9495140084
+        },
+        {
+          "run": 4,
+          "stoppedAt": 490,
+          "e": 21.9980029286
+        },
+        {
+          "run": 5,
+          "stoppedAt": 151,
+          "e": 22.9203221861
+        },
+        {
+          "run": 6,
+          "stoppedAt": 0,
+          "e": 0.0016461707914
+        },
+        {
+          "run": 7,
+          "stoppedAt": 228,
+          "e": 23.2964896484
+        },
+        {
+          "run": 8,
+          "stoppedAt": 489,
+          "e": 22.482564306
+        },
+        {
+          "run": 9,
+          "stoppedAt": 0,
+          "e": 1.6263825504
+        },
+        {
+          "run": 10,
+          "stoppedAt": 0,
+          "e": 0.0397383672307
+        },
+        {
+          "run": 11,
+          "stoppedAt": 284,
+          "e": 23.6788307568
+        },
+        {
+          "run": 12,
+          "stoppedAt": 0,
+          "e": 1.79864899014
+        },
+        {
+          "run": 13,
+          "stoppedAt": 99,
+          "e": 20.3904700923
+        },
+        {
+          "run": 14,
+          "stoppedAt": 191,
+          "e": 22.4263259169
+        },
+        {
+          "run": 15,
+          "stoppedAt": 693,
+          "e": 20.3802659541
+        }
+      ],
+      "digest": "c65ceaf8ba4d3c9c7198613e45df849ebe997855e3df19a10a557053eb151fe2"
+    },
+    {
+      "name": "effect-0.10",
+      "bet": "fixed-0.2",
+      "kind": "effect",
+      "mean": 0.1,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.25,
+        "pMinus": 0.15
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 1994,
+      "rate": 0.997,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": 209,
+      "q25Stop": 138,
+      "q75Stop": 318,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 340,
+          "e": 20.1115334481
+        },
+        {
+          "run": 1,
+          "stoppedAt": 117,
+          "e": 21.6482195371
+        },
+        {
+          "run": 2,
+          "stoppedAt": 261,
+          "e": 21.9429766322
+        },
+        {
+          "run": 3,
+          "stoppedAt": 105,
+          "e": 22.5502286845
+        },
+        {
+          "run": 4,
+          "stoppedAt": 279,
+          "e": 22.794385931
+        },
+        {
+          "run": 5,
+          "stoppedAt": 75,
+          "e": 20.0060366528
+        },
+        {
+          "run": 6,
+          "stoppedAt": 116,
+          "e": 21.6482195371
+        },
+        {
+          "run": 7,
+          "stoppedAt": 216,
+          "e": 22.0035092987
+        },
+        {
+          "run": 8,
+          "stoppedAt": 76,
+          "e": 21.7079390763
+        },
+        {
+          "run": 9,
+          "stoppedAt": 103,
+          "e": 21.6482195371
+        },
+        {
+          "run": 10,
+          "stoppedAt": 71,
+          "e": 21.7079390763
+        },
+        {
+          "run": 11,
+          "stoppedAt": 214,
+          "e": 20.668101965
+        },
+        {
+          "run": 12,
+          "stoppedAt": 486,
+          "e": 22.606777784
+        },
+        {
+          "run": 13,
+          "stoppedAt": 78,
+          "e": 20.8396215133
+        },
+        {
+          "run": 14,
+          "stoppedAt": 174,
+          "e": 22.9203221861
+        },
+        {
+          "run": 15,
+          "stoppedAt": 334,
+          "e": 22.3031039361
+        }
+      ],
+      "digest": "cf914658b65a9be4b771e93b67e02b98ba7e9c3eba237afe76fdfb39a6a4dd81"
+    },
+    {
+      "name": "effect-0.20",
+      "bet": "fixed-0.2",
+      "kind": "effect",
+      "mean": 0.2,
+      "dist": {
+        "type": "tri",
+        "pPlus": 0.3,
+        "pMinus": 0.1
+      },
+      "runs": 2000,
+      "maxT": 1000,
+      "rejections": 2000,
+      "rate": 1,
+      "nullBound": null,
+      "withinNullBound": null,
+      "medianStop": 88,
+      "q25Stop": 69,
+      "q75Stop": 115,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 111,
+          "e": 23.4898215463
+        },
+        {
+          "run": 1,
+          "stoppedAt": 69,
+          "e": 23.5546213936
+        },
+        {
+          "run": 2,
+          "stoppedAt": 77,
+          "e": 20.8396215133
+        },
+        {
+          "run": 3,
+          "stoppedAt": 90,
+          "e": 22.125076055
+        },
+        {
+          "run": 4,
+          "stoppedAt": 99,
+          "e": 22.5502286845
+        },
+        {
+          "run": 5,
+          "stoppedAt": 87,
+          "e": 22.125076055
+        },
+        {
+          "run": 6,
+          "stoppedAt": 67,
+          "e": 20.8396215133
+        },
+        {
+          "run": 7,
+          "stoppedAt": 58,
+          "e": 22.6124365379
+        },
+        {
+          "run": 8,
+          "stoppedAt": 173,
+          "e": 20.7251177175
+        },
+        {
+          "run": 9,
+          "stoppedAt": 84,
+          "e": 20.8396215133
+        },
+        {
+          "run": 10,
+          "stoppedAt": 84,
+          "e": 21.7079390763
+        },
+        {
+          "run": 11,
+          "stoppedAt": 99,
+          "e": 21.6482195371
+        },
+        {
+          "run": 12,
+          "stoppedAt": 58,
+          "e": 23.5546213936
+        },
+        {
+          "run": 13,
+          "stoppedAt": 141,
+          "e": 22.0642089528
+        },
+        {
+          "run": 14,
+          "stoppedAt": 140,
+          "e": 21.1816405946
+        },
+        {
+          "run": 15,
+          "stoppedAt": 70,
+          "e": 20.8396215133
+        }
+      ],
+      "digest": "cf83d50264f4791a10a1cafc9a68797e47fd0f4db931fe711382e9e2ab9f2736"
+    }
+  ],
+  "families": [
+    {
+      "name": "mixed-independent",
+      "bet": "agrapa-c0.5",
+      "rho": 0,
+      "claims": [
+        "null-coin",
+        "null-coin",
+        "null-ties",
+        "null-ties",
+        "null-uniform",
+        "null-negative",
+        "effect-0.10",
+        "effect-0.10",
+        "effect-0.20",
+        "effect-0.20"
+      ],
+      "means": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.1,
+        0.1,
+        0.1,
+        0.2,
+        0.2
+      ],
+      "K": 10,
+      "K0improve": 6,
+      "K0harm": 9,
+      "runs": 500,
+      "maxT": 400,
+      "fdrImprove": 0.00396666666667,
+      "fdrImproveSe": 0.00152346670146,
+      "fdrImproveBound": 0.03,
+      "fdrHarm": 0.008,
+      "fdrHarmSe": 0.0031451205966,
+      "fdrHarmBound": 0.045,
+      "powerImprove": 0.7135,
+      "passRate": 0,
+      "failRate": 0.568,
+      "falsePassRate": 0,
+      "falseFailRate": null,
+      "medianStop": 400,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": []
+        },
+        {
+          "run": 1,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 2,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": []
+        },
+        {
+          "run": 3,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 4,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 5,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 6,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 7,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": []
+        }
+      ],
+      "digest": "5ae94e11584c2a73750b927700c116e07086dfceb4345524dff6325e4bde7535"
+    },
+    {
+      "name": "mixed-dependent",
+      "bet": "agrapa-c0.5",
+      "rho": 0.5,
+      "claims": [
+        "null-coin",
+        "null-coin",
+        "null-ties",
+        "null-ties",
+        "null-uniform",
+        "null-negative",
+        "effect-0.10",
+        "effect-0.10",
+        "effect-0.20",
+        "effect-0.20"
+      ],
+      "means": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.1,
+        0.1,
+        0.1,
+        0.2,
+        0.2
+      ],
+      "K": 10,
+      "K0improve": 6,
+      "K0harm": 9,
+      "runs": 500,
+      "maxT": 400,
+      "fdrImprove": 0.0009,
+      "fdrImproveSe": 0.000639686170551,
+      "fdrImproveBound": 0.03,
+      "fdrHarm": 0.007,
+      "fdrHarmSe": 0.00359553274376,
+      "fdrHarmBound": 0.045,
+      "powerImprove": 0.719,
+      "passRate": 0,
+      "failRate": 0.538,
+      "falsePassRate": 0,
+      "falseFailRate": null,
+      "medianStop": 400,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": []
+        },
+        {
+          "run": 1,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": []
+        },
+        {
+          "run": 2,
+          "stoppedAt": 400,
+          "improve": [
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 3,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 4,
+          "stoppedAt": 400,
+          "improve": [
+            7,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 5,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "harm": []
+        },
+        {
+          "run": 6,
+          "stoppedAt": 400,
+          "improve": [
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        },
+        {
+          "run": 7,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            8,
+            9
+          ],
+          "harm": [
+            5
+          ]
+        }
+      ],
+      "digest": "4c2756aa86538edab7127aadd231dac7d8be0461ad5e2bb51e282625640a78c4"
+    },
+    {
+      "name": "null-and-improve",
+      "bet": "agrapa-c0.5",
+      "rho": 0.5,
+      "claims": [
+        "null-coin",
+        "null-coin",
+        "null-uniform",
+        "null-uniform",
+        "effect-0.10",
+        "effect-0.10",
+        "effect-0.20",
+        "effect-0.20"
+      ],
+      "means": [
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.1,
+        0.2,
+        0.2
+      ],
+      "K": 8,
+      "K0improve": 4,
+      "K0harm": 8,
+      "runs": 500,
+      "maxT": 400,
+      "fdrImprove": 0.002,
+      "fdrImproveSe": 0.000890835099414,
+      "fdrImproveBound": 0.025,
+      "fdrHarm": 0.026,
+      "fdrHarmSe": 0.00712386826085,
+      "fdrHarmBound": 0.05,
+      "powerImprove": 0.7455,
+      "passRate": 0,
+      "failRate": 0.026,
+      "falsePassRate": 0,
+      "falseFailRate": 0.026,
+      "medianStop": 400,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 1,
+          "stoppedAt": 400,
+          "improve": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 2,
+          "stoppedAt": 400,
+          "improve": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 3,
+          "stoppedAt": 400,
+          "improve": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 4,
+          "stoppedAt": 400,
+          "improve": [
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 5,
+          "stoppedAt": 400,
+          "improve": [
+            5,
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 6,
+          "stoppedAt": 400,
+          "improve": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "harm": []
+        },
+        {
+          "run": 7,
+          "stoppedAt": 400,
+          "improve": [
+            4,
+            6,
+            7
+          ],
+          "harm": []
+        }
+      ],
+      "digest": "a70f81bbb5a3cd84fcb7a1f5e3554006975bb46a63154059d8586266996358e8"
+    },
+    {
+      "name": "all-improve",
+      "bet": "agrapa-c0.5",
+      "rho": 0,
+      "claims": [
+        "effect-0.10",
+        "effect-0.10",
+        "effect-0.20",
+        "effect-0.20"
+      ],
+      "means": [
+        0.1,
+        0.1,
+        0.2,
+        0.2
+      ],
+      "K": 4,
+      "K0improve": 0,
+      "K0harm": 4,
+      "runs": 500,
+      "maxT": 400,
+      "fdrImprove": 0,
+      "fdrImproveSe": 0,
+      "fdrImproveBound": 0,
+      "fdrHarm": 0,
+      "fdrHarmSe": 0,
+      "fdrHarmBound": 0.05,
+      "powerImprove": 0.7825,
+      "passRate": 0.36,
+      "failRate": 0,
+      "falsePassRate": null,
+      "falseFailRate": 0,
+      "medianStop": 400,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 400,
+          "improve": [
+            1,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 1,
+          "stoppedAt": 400,
+          "improve": [
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 2,
+          "stoppedAt": 400,
+          "improve": [
+            1,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 3,
+          "stoppedAt": 337,
+          "improve": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 4,
+          "stoppedAt": 328,
+          "improve": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 5,
+          "stoppedAt": 400,
+          "improve": [
+            0,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 6,
+          "stoppedAt": 400,
+          "improve": [
+            1,
+            2,
+            3
+          ],
+          "harm": []
+        },
+        {
+          "run": 7,
+          "stoppedAt": 400,
+          "improve": [
+            2,
+            3
+          ],
+          "harm": []
+        }
+      ],
+      "digest": "d1f3f6f14cbfe779971908720151cbd99a2dd4102e3a3fbfdb99e6b3749f1e9e"
+    },
+    {
+      "name": "one-harmful",
+      "bet": "agrapa-c0.5",
+      "rho": 0,
+      "claims": [
+        "effect-0.20",
+        "effect-0.20",
+        "effect-0.20",
+        "harm-0.20"
+      ],
+      "means": [
+        0.2,
+        0.2,
+        0.2,
+        -0.2
+      ],
+      "K": 4,
+      "K0improve": 1,
+      "K0harm": 3,
+      "runs": 500,
+      "maxT": 400,
+      "fdrImprove": 0,
+      "fdrImproveSe": 0,
+      "fdrImproveBound": 0.0125,
+      "fdrHarm": 0,
+      "fdrHarmSe": 0,
+      "fdrHarmBound": 0.0375,
+      "powerImprove": 0.999333333333,
+      "passRate": 0,
+      "failRate": 0.996,
+      "falsePassRate": 0,
+      "falseFailRate": null,
+      "medianStop": 144,
+      "firstRuns": [
+        {
+          "run": 0,
+          "stoppedAt": 76,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 1,
+          "stoppedAt": 84,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 2,
+          "stoppedAt": 307,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 3,
+          "stoppedAt": 105,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 4,
+          "stoppedAt": 267,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 5,
+          "stoppedAt": 82,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 6,
+          "stoppedAt": 113,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        },
+        {
+          "run": 7,
+          "stoppedAt": 128,
+          "improve": [
+            0,
+            1,
+            2
+          ],
+          "harm": [
+            3
+          ]
+        }
+      ],
+      "digest": "c44a11a343565525c97c3612329fa4551edfbc36d111e2ba54f7bb03502d5698"
+    }
+  ]
+}
