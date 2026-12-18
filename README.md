@@ -9,6 +9,41 @@ Its first checks draw on lessons from EVE's own self-improvement runs, for examp
 
 This folder stands alone: zero dependencies, Node built-ins only, no network, synthetic data only.
 
+## 3-line quickstart: Red-Team the gate in under 10 seconds
+
+Node.js 24 or newer; zero dependencies, nothing to install, no network.
+
+```sh
+git clone https://github.com/eveanthro/eve-eval-gate.git && cd eve-eval-gate
+npm run redteam         # proves all 4 adversarial failure modes fail closed (< 3 s)
+npm test                # full unit, red-team, package hygiene, and Monte Carlo suite
+```
+
+Drop the execution and statistical guards into any open-source coding agent loop:
+
+```js
+import { guardWorktreeRun, runInSandbox, enforceRequiredGates, evaluatePatch } from 'eve-eval-gate';
+
+const guarded = await guardWorktreeRun(
+  () => runInSandbox('npm', ['test'], {
+    cwd: repoDir,
+    sandbox: { binary: sandboxBin, args: sandboxArgs },
+    timeoutMs: 30_000,
+    graceMs: 5_000,
+  }),
+  { cwd: repoDir, declaredFiles: patch.files, revert: true },
+);
+const checklist = enforceRequiredGates({
+  requiredGates: ['sandbox-tests'],
+  gateResults: { 'sandbox-tests': guarded },
+  baseline: { testsRun: 120, testsFailed: 0 },
+});
+if (!checklist.accept) throw new Error(`Gate refused patch: ${checklist.reasons.join('; ')}`);
+const verdict = evaluatePatch(patchEvalInput); // green base + mutants + anytime e-BH certificate
+```
+
+See [docs/failure-modes.md](docs/failure-modes.md) for the full engineering log covering process-group escalation, silent sandbox degradation, undeclared worktree mutations, and skipped-gate / red-baseline laundering.
+
 ## Run the synthetic demo in 10 seconds
 
 Node.js 24 or newer; nothing to install, no network, synthetic data only.
@@ -33,7 +68,8 @@ Verified when this copy was exported (`null-run:check` took 6.2 s; the recompute
 Requirements: Node.js 24 or newer. Nothing to install.
 
 ```sh
-npm test               # same as: node --test
+npm test               # same as: node --test (includes the Red-Team suite)
+npm run redteam        # adversarial Red-Team suite alone (< 3 s)
 npm run demo           # five synthetic patches, one per verdict, plus a prediction-powered estimate
 npm run null-run:check # recompute the seeded Monte Carlo and compare it byte for byte with results/null-run.json
 npm run null-run       # regenerate results/null-run.json
@@ -254,6 +290,26 @@ These names will not change. New names may be added.
 
 - `createRng(seed)`, `rngFromState(state)`, `deriveSeed(...parts)` and `hashString(str)`.
 - The generator is xoshiro128\*\*, seeded through splitmix32. It is not for cryptography.
+
+`lib/runner.mjs` (exported as `eve-eval-gate/runner`)
+
+- `runProcessGroup(command, args=[], { cwd, env, timeoutMs=30000, graceMs=5000, maxOutputBytes=1048576 })` spawns in a detached POSIX process group, kills the entire tree (`-pgid`) with `SIGTERM` -> `SIGKILL` escalation on timeout, and returns `pass: true` only when `exitCode === 0 && !timedOut && !signal && !spawnError`.
+- `enforceRequiredGates({ requiredGates, gateResults, baseline })` fails closed on missing, skipped (even with `pass: true`), `no_answer`, or failed required gates, and refuses red or unmeasured baselines (`refuse_red_base`).
+- `isProcessAlive(pid)`, `isProcessGroupAlive(pgid)`, `killProcessGroup(pid, signal)`, and constants `DEFAULT_TIMEOUT_MS`, `DEFAULT_GRACE_MS`, `DEFAULT_MAX_OUTPUT_BYTES`, `RUNNER_STATUS`.
+
+`lib/sandbox.mjs` (exported as `eve-eval-gate/sandbox`)
+
+- `resolveBinary(binary, { env })` verifies the configured sandbox binary exists and is executable.
+- `probeSandbox(sandbox, opts)` runs a live initialization probe inside the sandbox via `runProcessGroup`.
+- `runInSandbox(command, args=[], { sandbox, ...runOpts })` refuses with `status: 'no_answer'`, `executed: false` whenever the sandbox is missing, unconfigured, or fails initialization — never falling back to unsandboxed host execution.
+- Constant `SANDBOX_STATUS`.
+
+`lib/worktree.mjs` (exported as `eve-eval-gate/worktree`)
+
+- `normalizeDeclaredFiles(declaredFiles)` validates and normalizes relative file manifests (rejecting absolute paths and `..` traversal).
+- `parsePorcelainZ(stdout)` and `getTrackedChanges({ cwd, timeoutMs, graceMs })` inspect staged and unstaged tracked Git mutations using NUL-delimited porcelain output.
+- `checkWorktreeHygiene({ cwd, declaredFiles, revert=false })` detects undeclared tracked mutations, optionally reverts them to `HEAD` without touching `declaredFiles`, re-verifies cleanliness, and always fails closed when undeclared mutations occurred.
+- `guardWorktreeRun(fn, { cwd, declaredFiles, revert=true, requireCleanBefore=false })` wraps a gate run in `try/finally` so undeclared mutations are caught and reverted even if the run exits `0`, times out, or throws.
 
 `lib/sim.mjs` is the Monte Carlo used by the script and the tests. It is not part of the stable API.
 

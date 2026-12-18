@@ -8,3 +8,11 @@ export {
   canonicalJSON, canonicalInputJSON, sha256Hex, verifyCertificate, recheckCertificate,
 } from './lib/gate.mjs';
 export { createRng, rngFromState, deriveSeed, hashString } from './lib/rng.mjs';
+export {
+  DEFAULT_TIMEOUT_MS, DEFAULT_GRACE_MS, DEFAULT_MAX_OUTPUT_BYTES, RUNNER_STATUS,
+  isProcessAlive, isProcessGroupAlive, killProcessGroup, runProcessGroup, enforceRequiredGates,
+} from './lib/runner.mjs';
+export { SANDBOX_STATUS, resolveBinary, probeSandbox, runInSandbox } from './lib/sandbox.mjs';
+export {
+  normalizeDeclaredFiles, parsePorcelainZ, getTrackedChanges, checkWorktreeHygiene, guardWorktreeRun,
+} from './lib/worktree.mjs';

@@ -1,6 +1,6 @@
 {
   "name": "eve-eval-gate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An anytime-valid eval gate for patches an AI proposes to its own code: green base first, planted mutants, taint exclusion, e-processes with e-BH, and a hashed certificate.",
   "type": "module",
   "main": "./index.mjs",
@@ -10,10 +10,14 @@
     "./ebh": "./lib/ebh.mjs",
     "./ppi": "./lib/ppi.mjs",
     "./gate": "./lib/gate.mjs",
-    "./rng": "./lib/rng.mjs"
+    "./rng": "./lib/rng.mjs",
+    "./runner": "./lib/runner.mjs",
+    "./sandbox": "./lib/sandbox.mjs",
+    "./worktree": "./lib/worktree.mjs"
   },
   "scripts": {
     "test": "node --test",
+    "redteam": "node --test test/redteam.test.mjs",
     "null-run": "node scripts/null-run.mjs",
     "null-run:check": "node scripts/null-run.mjs --check",
     "demo": "node scripts/demo.mjs"

@@ -32,11 +32,19 @@ test('every import and re-export is a node: built-in or a relative path inside t
     assert.doesNotMatch(text, /\bimport\s*\(/, `${relative(root, file)} uses a dynamic import`);
     assert.doesNotMatch(text, /\brequire\s*\(/, `${relative(root, file)} uses require`);
   }
-  assert.equal(indexSpecs, 5, "index.mjs's five re-exports are scanned too");
+  assert.equal(indexSpecs, 8, "index.mjs's eight re-exports are scanned too");
 });
 
 test('no absolute user paths in shipped files', () => {
-  const shipped = [...filesIn('lib', '.mjs'), ...filesIn('scripts', '.mjs'), join(root, 'index.mjs'), join(root, 'README.md'), join(root, 'package.json'), join(root, 'results', 'null-run.json')];
+  const shipped = [
+    ...filesIn('lib', '.mjs'),
+    ...filesIn('scripts', '.mjs'),
+    join(root, 'index.mjs'),
+    join(root, 'README.md'),
+    join(root, 'docs', 'failure-modes.md'),
+    join(root, 'package.json'),
+    join(root, 'results', 'null-run.json'),
+  ];
   for (const file of shipped) {
     const text = readFileSync(file, 'utf8');
     assert.doesNotMatch(text, /\/home\/|\/Users\/|\b[A-Z]:\\[A-Za-z]/, `${relative(root, file)} holds an absolute path`);
@@ -46,6 +54,10 @@ test('no absolute user paths in shipped files', () => {
 test('package.json: npm test is node --test, Node >= 24 (the only version it was run on), no dependencies, MIT licensed', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   assert.equal(pkg.scripts.test, 'node --test');
+  assert.equal(pkg.scripts.redteam, 'node --test test/redteam.test.mjs');
+  assert.equal(pkg.exports['./runner'], './lib/runner.mjs');
+  assert.equal(pkg.exports['./sandbox'], './lib/sandbox.mjs');
+  assert.equal(pkg.exports['./worktree'], './lib/worktree.mjs');
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, 'MIT');
@@ -63,6 +75,10 @@ test('stable API names are exported', () => {
     'evaluatePatch', 'certifyClaims', 'canonicalJSON', 'sha256Hex', 'verifyCertificate', 'VERDICTS',
     'verdictFrom', 'canonicalInputJSON', 'recheckCertificate',
     'createRng', 'deriveSeed',
+    'DEFAULT_TIMEOUT_MS', 'DEFAULT_GRACE_MS', 'DEFAULT_MAX_OUTPUT_BYTES', 'RUNNER_STATUS',
+    'isProcessAlive', 'isProcessGroupAlive', 'killProcessGroup', 'runProcessGroup', 'enforceRequiredGates',
+    'SANDBOX_STATUS', 'resolveBinary', 'probeSandbox', 'runInSandbox',
+    'normalizeDeclaredFiles', 'parsePorcelainZ', 'getTrackedChanges', 'checkWorktreeHygiene', 'guardWorktreeRun',
   ]) {
     assert.ok(name in api, `missing export ${name}`);
   }
