@@ -2,7 +2,7 @@
 // no absolute paths, and the stable API names present.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve, dirname, relative, sep } from 'node:path';
 import * as api from '../index.mjs';
@@ -10,10 +10,18 @@ import * as api from '../index.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function filesIn(dir, ext) {
-  return readdirSync(join(root, dir)).filter((f) => f.endsWith(ext)).map((f) => join(root, dir, f));
+  const full = join(root, dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full).filter((f) => f.endsWith(ext)).map((f) => join(full, f));
 }
 
-const sources = [...filesIn('lib', '.mjs'), ...filesIn('scripts', '.mjs'), ...filesIn('test', '.mjs'), join(root, 'index.mjs')];
+const sources = [
+  ...filesIn('bin', '.mjs'),
+  ...filesIn('lib', '.mjs'),
+  ...filesIn('scripts', '.mjs'),
+  ...filesIn('test', '.mjs'),
+  join(root, 'index.mjs'),
+];
 
 test('every import and re-export is a node: built-in or a relative path inside this folder', () => {
   // matches `import ... from 'x'`, `import 'x'` and `export { ... } from 'x'` / `export * from 'x'`
@@ -36,7 +44,9 @@ test('every import and re-export is a node: built-in or a relative path inside t
 });
 
 test('no absolute user paths in shipped files', () => {
+  const ciPath = join(root, '.github', 'workflows', 'ci.yml');
   const shipped = [
+    ...filesIn('bin', '.mjs'),
     ...filesIn('lib', '.mjs'),
     ...filesIn('scripts', '.mjs'),
     join(root, 'index.mjs'),
@@ -44,6 +54,7 @@ test('no absolute user paths in shipped files', () => {
     join(root, 'docs', 'failure-modes.md'),
     join(root, 'package.json'),
     join(root, 'results', 'null-run.json'),
+    ...(existsSync(ciPath) ? [ciPath] : []),
   ];
   for (const file of shipped) {
     const text = readFileSync(file, 'utf8');
@@ -53,6 +64,8 @@ test('no absolute user paths in shipped files', () => {
 
 test('package.json: npm test is node --test, Node >= 24 (the only version it was run on), no dependencies, MIT licensed', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  assert.equal(pkg.version, '0.3.0');
+  assert.equal(pkg.bin?.['eve-eval-gate'], './bin/eve-eval-gate.mjs');
   assert.equal(pkg.scripts.test, 'node --test');
   assert.equal(pkg.scripts.redteam, 'node --test test/redteam.test.mjs');
   assert.equal(pkg.exports['./runner'], './lib/runner.mjs');
@@ -65,6 +78,28 @@ test('package.json: npm test is node --test, Node >= 24 (the only version it was
   assert.match(pkg.engines.node, /^>=\s*24$/);
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
+});
+
+test('v0.3.0 release artifacts: CLI binary, GitHub Actions CI workflow, and README badge/CLI docs', () => {
+  const cliPath = join(root, 'bin', 'eve-eval-gate.mjs');
+  assert.equal(existsSync(cliPath), true, 'bin/eve-eval-gate.mjs must exist');
+  assert.notEqual(statSync(cliPath).mode & 0o111, 0, 'bin/eve-eval-gate.mjs must be executable');
+
+  const ciPath = join(root, '.github', 'workflows', 'ci.yml');
+  assert.equal(existsSync(ciPath), true, '.github/workflows/ci.yml must exist');
+  const ci = readFileSync(ciPath, 'utf8');
+  assert.match(ci, /runs-on:\s*ubuntu-latest/);
+  assert.match(ci, /node-version:\s*['"]?24['"]?/);
+  assert.match(ci, /\bnpm test\b/);
+  assert.match(ci, /\bnpm run redteam\b/);
+  assert.match(ci, /\bnpm run null-run:check\b/);
+  assert.doesNotMatch(ci, /\bnpm (?:install|ci)\b/, 'zero-dependency repo must not run npm install/ci');
+
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  assert.match(readme, /actions\/workflows\/ci\.yml\/badge\.svg/);
+  assert.match(readme, /eve-eval-gate\s+redteam|eve-eval-gate\.mjs\s+redteam/);
+  assert.match(readme, /eve-eval-gate(?:\.mjs)?\s+run\s+--timeout/);
+  assert.match(readme, /eve-eval-gate(?:\.mjs)?\s+worktree-check\s+--declared/);
 });
 
 test('stable API names are exported', () => {

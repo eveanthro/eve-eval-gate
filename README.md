@@ -1,5 +1,7 @@
 # eve-eval-gate
 
+[![CI](https://github.com/eveanthro/eve-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/eveanthro/eve-eval-gate/actions/workflows/ci.yml)
+
 > **Standalone clean-room utility, tested on synthetic data only.** Zero dependencies, Node built-ins only, no network. It holds none of EVE's code: EVE's core stays closed and proprietary.
 
 A standalone eval gate, designed for an independent, local AI (EVE) to run on the patches it proposes to its own code, before any patch is accepted.
@@ -18,6 +20,19 @@ git clone https://github.com/eveanthro/eve-eval-gate.git && cd eve-eval-gate
 npm run redteam         # proves all 4 adversarial failure modes fail closed (< 3 s)
 npm test                # full unit, red-team, package hygiene, and Monte Carlo suite
 ```
+
+## CLI (zero-dependency)
+
+Run directly with Node 24+ and nothing to install (or via `npx eve-eval-gate ...` when installed):
+
+```sh
+./bin/eve-eval-gate.mjs redteam
+./bin/eve-eval-gate.mjs run --timeout 5000 --grace 500 -- node -e "console.log('ok')"
+./bin/eve-eval-gate.mjs worktree-check --declared README.md
+./bin/eve-eval-gate.mjs worktree-check --declared file1.mjs,file2.mjs --revert
+```
+
+`run` and `worktree-check` emit deterministic single-line canonical JSON (sorted keys, no `pid`/`pgid`/`durationMs` or host paths) with fail-closed exit codes: `0` = verified pass, `1` = gate failure (non-zero exit, signal, timeout, or undeclared tracked mutation even after `--revert`), `2` = usage/manifest error, `3` = `no_answer` (spawn failure or non-Git directory).
 
 Drop the execution and statistical guards into any open-source coding agent loop:
 

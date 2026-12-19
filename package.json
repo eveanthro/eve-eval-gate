@@ -1,9 +1,12 @@
 {
   "name": "eve-eval-gate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "An anytime-valid eval gate for patches an AI proposes to its own code: green base first, planted mutants, taint exclusion, e-processes with e-BH, and a hashed certificate.",
   "type": "module",
   "main": "./index.mjs",
+  "bin": {
+    "eve-eval-gate": "./bin/eve-eval-gate.mjs"
+  },
   "exports": {
     ".": "./index.mjs",
     "./eprocess": "./lib/eprocess.mjs",
